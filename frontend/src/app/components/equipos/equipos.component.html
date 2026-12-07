@@ -1,0 +1,21 @@
+<section class="page-heading"><div><p class="eyebrow">CATÁLOGO BIOMÉDICO</p><h1>Equipos</h1><p class="muted">Registro y consulta de equipos de la clínica ficticia.</p></div><button class="button primary" (click)="mostrarFormulario=!mostrarFormulario">＋ Nuevo equipo</button></section>
+<div class="alert success" *ngIf="mensaje">{{mensaje}}</div><div class="alert error" *ngIf="error">{{error}}</div>
+<section class="panel form-panel" *ngIf="mostrarFormulario">
+ <div class="panel-heading"><div><h2>Registrar equipo</h2><p class="muted">Complete los datos identificativos del equipo.</p></div></div>
+ <form (ngSubmit)="guardar()" #equipoForm="ngForm" class="form-grid">
+  <label>Código único<input name="codigo" [(ngModel)]="formulario.codigo" required maxlength="20" placeholder="BIO-021"></label>
+  <label>Nombre<input name="nombre" [(ngModel)]="formulario.nombre" required maxlength="100" placeholder="Monitor de signos vitales"></label>
+  <label>Categoría<input name="categoria" [(ngModel)]="formulario.categoria" required placeholder="Monitoreo"></label>
+  <label>Marca<input name="marca" [(ngModel)]="formulario.marca" placeholder="Marca"></label>
+  <label>Modelo<input name="modelo" [(ngModel)]="formulario.modelo" placeholder="Modelo"></label>
+  <label>Ubicación<input name="ubicacion" [(ngModel)]="formulario.ubicacion" required placeholder="UCI - Box 05"></label>
+  <label>Estado<select name="estado" [(ngModel)]="formulario.estado"><option value="OPERATIVO">Operativo</option><option value="EN_MANTENIMIENTO">En mantenimiento</option><option value="FUERA_DE_SERVICIO">Fuera de servicio</option></select></label>
+  <div class="form-actions"><button class="button primary" type="submit" [disabled]="equipoForm.invalid">Guardar equipo</button><button class="button secondary" type="button" (click)="mostrarFormulario=false">Cancelar</button></div>
+ </form>
+</section>
+<section class="panel"><div class="panel-heading"><div><h2>Listado de equipos</h2><p class="muted">{{equipos.length}} equipos registrados</p></div><input class="search" [(ngModel)]="busqueda" placeholder="Buscar por código, nombre o ubicación..."></div>
+ <div class="table-wrap"><table><thead><tr><th>Código</th><th>Equipo</th><th>Categoría</th><th>Ubicación</th><th>Estado</th></tr></thead><tbody>
+  <tr *ngFor="let e of filtrados"><td><strong>{{e.codigo}}</strong></td><td>{{e.nombre}}<small>{{e.marca}} {{e.modelo}}</small></td><td>{{e.categoria}}</td><td>{{e.ubicacion}}</td><td><span class="status" [ngClass]="e.estado.toLowerCase()">{{e.estado.replaceAll('_',' ')}}</span></td></tr>
+  <tr *ngIf="filtrados.length===0"><td colspan="5" class="empty">No se encontraron equipos.</td></tr>
+ </tbody></table></div>
+</section>

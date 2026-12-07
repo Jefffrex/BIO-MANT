@@ -1,0 +1,15 @@
+<section class="page-heading"><div><p class="eyebrow">RESUMEN GENERAL</p><h1>Panel de mantenimiento</h1><p class="muted">Vista general de equipos e incidencias de la clínica académica.</p></div><a class="button primary" routerLink="/incidencias">＋ Registrar incidencia</a></section>
+<div class="alert error" *ngIf="error">{{error}}</div><div class="loading" *ngIf="cargando">Cargando información del servidor...</div>
+<section class="stats-grid" *ngIf="!cargando">
+ <article class="stat-card"><span class="stat-label">Equipos registrados</span><strong>{{equipos.length}}</strong><small>Catálogo biomédico</small></article>
+ <article class="stat-card"><span class="stat-label">Incidencias reportadas</span><strong>{{reportadas}}</strong><small>Pendientes de asignación</small></article>
+ <article class="stat-card"><span class="stat-label">En atención</span><strong>{{enAtencion}}</strong><small>Con responsable asignado</small></article>
+ <article class="stat-card"><span class="stat-label">Resueltas</span><strong>{{resueltas}}</strong><small>Con diagnóstico y acción</small></article>
+</section>
+<section class="panel"><div class="panel-heading"><div><h2>Incidencias recientes</h2><p class="muted">Últimos reportes registrados en el sistema.</p></div><a routerLink="/incidencias" class="text-link">Ver todas →</a></div>
+ <div class="table-wrap"><table><thead><tr><th>Equipo</th><th>Descripción</th><th>Prioridad</th><th>Estado</th></tr></thead><tbody>
+  <tr *ngFor="let item of incidencias.slice(0,6)"><td><strong>{{item.equipoCodigo}}</strong><small>{{item.equipoNombre}}</small></td><td>{{item.descripcion}}</td><td><span class="priority" [ngClass]="item.prioridad.toLowerCase()">{{item.prioridad}}</span></td><td><span class="status" [ngClass]="item.estado.toLowerCase()">{{etiqueta(item.estado)}}</span></td></tr>
+  <tr *ngIf="incidencias.length===0"><td colspan="4" class="empty">Todavía no hay incidencias.</td></tr>
+ </tbody></table></div>
+</section>
+<section class="quick-links"><a routerLink="/equipos" class="quick-card"><span>▦</span><div><strong>Administrar equipos</strong><small>Consultar y registrar equipos biomédicos</small></div><b>→</b></a><a routerLink="/incidencias" class="quick-card"><span>◷</span><div><strong>Dar seguimiento</strong><small>Asignar, atender y resolver incidencias</small></div><b>→</b></a></section>

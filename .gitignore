@@ -1,0 +1,17 @@
+﻿# Java y Maven
+**/target/
+
+# Angular y Node
+**/node_modules/
+**/.angular/cache/
+**/dist/
+**/*.tsbuildinfo
+
+# Archivos temporales
+*.log
+.DS_Store
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
